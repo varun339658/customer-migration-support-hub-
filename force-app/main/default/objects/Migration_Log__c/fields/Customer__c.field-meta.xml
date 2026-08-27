@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer__c</fullName>
+    <label>Customer</label>
+    <type>Lookup</type>
+    <referenceTo>Customer__c</referenceTo>
+    <relationshipLabel>Migration Logs</relationshipLabel>
+    <relationshipName>Migration_Logs</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

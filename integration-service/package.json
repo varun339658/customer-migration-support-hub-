@@ -1,0 +1,15 @@
+{
+  "name": "customer-migration-integration-service",
+  "version": "1.0.0",
+  "description": "Node.js REST microservice that sits between the Java ETL utility and Salesforce, enriching records and forwarding them via an authenticated callout.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

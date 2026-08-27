@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Migrated Customers" icon-name="standard:account">
+        <div class="slds-p-horizontal_small slds-p-bottom_small">
+            <lightning-input
+                type="search"
+                label="Search by name or email"
+                value={searchTerm}
+                onchange={handleSearchChange}>
+            </lightning-input>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading customers" size="small"></lightning-spinner>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="slds-p-horizontal_small slds-text-color_error">{errorMessage}</div>
+        </template>
+
+        <template if:true={hasCustomers}>
+            <lightning-datatable
+                key-field="Id"
+                data={customers}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+
+        <template if:false={hasCustomers}>
+            <div class="slds-p-around_medium slds-text-color_weak">
+                No customers found. Run a migration or adjust your search.
+            </div>
+        </template>
+    </lightning-card>
+</template>

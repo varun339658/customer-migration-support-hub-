@@ -1,0 +1,22 @@
+# Salesforce
+.sf/
+.sfdx/
+.localdevserver/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Java
+*.class
+
+# Secrets
+.env
+
+# Logs
+*.log
+errors.log
+
+# OS
+.DS_Store
+Thumbs.db

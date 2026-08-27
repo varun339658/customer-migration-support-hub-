@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Migration Dashboard" icon-name="standard:dashboard">
+        <div class="slds-grid slds-gutters slds-p-horizontal_small slds-p-bottom_small">
+            <div class="slds-col slds-text-align_center">
+                <p class="slds-text-heading_large slds-text-color_success">{successCount}</p>
+                <p class="slds-text-body_small">Successful</p>
+            </div>
+            <div class="slds-col slds-text-align_center">
+                <p class="slds-text-heading_large slds-text-color_error">{errorCount}</p>
+                <p class="slds-text-body_small">Failed</p>
+            </div>
+            <div class="slds-col slds-text-align_center">
+                <p class="slds-text-heading_large">{totalRuns}</p>
+                <p class="slds-text-body_small">Total Log Entries</p>
+            </div>
+        </div>
+
+        <div class="slds-p-horizontal_small slds-p-bottom_small">
+            <lightning-input
+                type="text"
+                label="Filter by Batch Id"
+                value={batchId}
+                onchange={handleBatchFilterChange}>
+            </lightning-input>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading logs" size="small"></lightning-spinner>
+        </template>
+
+        <lightning-datatable
+            key-field="Id"
+            data={logs}
+            columns={columns}
+            hide-checkbox-column>
+        </lightning-datatable>
+    </lightning-card>
+</template>
